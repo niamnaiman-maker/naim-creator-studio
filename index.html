@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<meta name="description" content="Studio produksi video kreator NAIM">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<title>NAIM Creator Studio</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">N</div><div><b>NAIM CREATOR</b><small>STUDIO</small></div></div>
+  <button class="iconbtn" id="installBtn" hidden>＋ Pasang</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">CREATOR WORKSPACE</div>
+    <h1>Wujudkan cerita.<br><span>Bangun karya.</span></h1>
+    <p>Semua kebutuhan produksi video dalam satu studio.</p>
+    <button class="primary" data-go="projects">＋ Buat proyek baru</button>
+  </section>
+  <section class="stats">
+    <div><strong id="projectCount">0</strong><span>Proyek</span></div>
+    <div><strong id="sceneCount">0</strong><span>Adegan</span></div>
+    <div><strong id="characterCount">0</strong><span>Karakter</span></div>
+  </section>
+  <nav class="tabs" aria-label="Navigasi utama">
+    <button class="tab active" data-tab="home">Beranda</button>
+    <button class="tab" data-tab="projects">Proyek</button>
+    <button class="tab" data-tab="tools">Studio AI</button>
+    <button class="tab" data-tab="planner">Jadwal</button>
+  </nav>
+  <section id="home" class="page active">
+    <h2>Ruang kerja kreator</h2>
+    <div class="feature-grid">
+      <button class="feature" data-tool="idea"><i>✦</i><b>Ide cerita</b><small>Temukan konsep drama</small></button>
+      <button class="feature" data-tool="script"><i>▤</i><b>Penulis skenario</b><small>Alur dan dialog</small></button>
+      <button class="feature" data-tool="character"><i>◉</i><b>Character studio</b><small>Profil tokoh konsisten</small></button>
+      <button class="feature" data-tool="scene"><i>▣</i><b>Scene builder</b><small>Prompt video per adegan</small></button>
+      <button class="feature" data-tool="youtube"><i>▶</i><b>Paket YouTube</b><small>Judul dan deskripsi</small></button>
+      <button class="feature" data-tool="thumbnail"><i>▧</i><b>Thumbnail brief</b><small>Konsep sampul video</small></button>
+    </div>
+    <div class="panel">
+      <div class="panelhead"><h3>Proyek terbaru</h3><button class="textbtn" data-go="projects">Lihat semua</button></div>
+      <div id="recentProjects" class="empty">Belum ada proyek. Mulai dari tombol “Buat proyek baru”.</div>
+    </div>
+    <p class="notice">Versi awal berjalan secara lokal di perangkat. Simpan proyek secara berkala dan ekspor cadangan JSON.</p>
+  </section>
+
+  <section id="projects" class="page">
+    <div class="sectionhead"><div><h2>Proyek saya</h2><p>Kelola ide dan produksi videomu.</p></div><button class="primary small" id="newProject">＋ Baru</button></div>
+    <div id="projectList" class="stack"></div>
+    <div id="projectEditor" class="panel" hidden>
+      <h3 id="projectFormTitle">Proyek baru</h3>
+      <label>Judul proyek<input id="pTitle" placeholder="Contoh: Penjaga Palang Kereta"></label>
+      <label>Jenis konten<select id="pType"><option>Drama kehidupan</option><option>Film pendek</option><option>Shorts</option><option>Video edukasi</option><option>Lainnya</option></select></label>
+      <label>Catatan cerita<textarea id="pNotes" rows="3" placeholder="Premis, konflik utama, atau pesan cerita..."></textarea></label>
+      <div class="actions"><button class="secondary" id="cancelProject">Batal</button><button class="primary" id="saveProject">Simpan proyek</button></div>
+    </div>
+    <div class="actions"><button class="secondary" id="exportData">Ekspor cadangan</button><label class="filebtn">Impor cadangan<input id="importData" type="file" accept="application/json"></label></div>
+  </section>
+
+  <section id="tools" class="page">
+    <h2>Studio AI</h2>
+    <p class="muted">Pilih alat produksi. Hasil dapat disalin dan disimpan ke proyek.</p>
+    <div class="toolnav">
+      <button data-tool="idea">Ide cerita</button><button data-tool="script">Skenario</button>
+      <button data-tool="character">Karakter</button><button data-tool="scene">Prompt adegan</button>
+      <button data-tool="youtube">YouTube</button><button data-tool="thumbnail">Thumbnail</button>
+    </div>
+    <div class="panel" id="toolPanel">
+      <h3 id="toolTitle">Ide cerita</h3>
+      <div id="toolFields"></div>
+      <button class="primary full" id="generateTool">Buat hasil</button>
+      <label class="resultlabel">Hasil</label>
+      <textarea id="toolResult" rows="10" placeholder="Hasil akan muncul di sini..."></textarea>
+      <div class="actions"><button class="secondary" id="copyResult">Salin hasil</button><button class="secondary" id="downloadResult">Unduh .txt</button></div>
+      <p class="notice">Catatan: generator pada versi awal menggunakan template lokal, bukan layanan AI cloud. Integrasi AI sungguhan memerlukan API dan pengaturan biaya/keamanan tersendiri.</p>
+    </div>
+  </section>
+
+  <section id="planner" class="page">
+    <h2>Jadwal produksi</h2><p class="muted">Catat target produksi dan tanggal publikasi.</p>
+    <div class="panel">
+      <label>Nama pekerjaan<input id="taskName" placeholder="Contoh: Finalisasi drama baru"></label>
+      <label>Tanggal target<input id="taskDate" type="date"></label>
+      <button class="primary full" id="addTask">Tambah jadwal</button>
+    </div>
+    <div id="taskList" class="stack"></div>
+  </section>
+</main>
+<footer>NAIM CREATOR STUDIO <span>•</span> Versi 0.1</footer>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
